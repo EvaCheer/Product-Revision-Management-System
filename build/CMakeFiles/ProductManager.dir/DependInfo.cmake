@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/vetrogon/Code/C++/Product Revision Management System/Product.cpp" "CMakeFiles/ProductManager.dir/Product.cpp.o" "gcc" "CMakeFiles/ProductManager.dir/Product.cpp.o.d"
+  "/Users/vetrogon/Code/C++/Product Revision Management System/ProductManager.cpp" "CMakeFiles/ProductManager.dir/ProductManager.cpp.o" "gcc" "CMakeFiles/ProductManager.dir/ProductManager.cpp.o.d"
   "/Users/vetrogon/Code/C++/Product Revision Management System/main.cpp" "CMakeFiles/ProductManager.dir/main.cpp.o" "gcc" "CMakeFiles/ProductManager.dir/main.cpp.o.d"
   )
 

@@ -161,6 +161,30 @@ Product.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/Product.cpp.s
 .PHONY : Product.cpp.s
 
+ProductManager.o: ProductManager.cpp.o
+.PHONY : ProductManager.o
+
+# target to build an object file
+ProductManager.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/ProductManager.cpp.o
+.PHONY : ProductManager.cpp.o
+
+ProductManager.i: ProductManager.cpp.i
+.PHONY : ProductManager.i
+
+# target to preprocess a source file
+ProductManager.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/ProductManager.cpp.i
+.PHONY : ProductManager.cpp.i
+
+ProductManager.s: ProductManager.cpp.s
+.PHONY : ProductManager.s
+
+# target to generate assembly for a file
+ProductManager.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/ProductManager.cpp.s
+.PHONY : ProductManager.cpp.s
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -197,6 +221,9 @@ help:
 	@echo "... Product.o"
 	@echo "... Product.i"
 	@echo "... Product.s"
+	@echo "... ProductManager.o"
+	@echo "... ProductManager.i"
+	@echo "... ProductManager.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"

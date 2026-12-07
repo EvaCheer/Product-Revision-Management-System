@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/ProductManager.dir/Product.cpp.o"
   "CMakeFiles/ProductManager.dir/Product.cpp.o.d"
+  "CMakeFiles/ProductManager.dir/ProductManager.cpp.o"
+  "CMakeFiles/ProductManager.dir/ProductManager.cpp.o.d"
   "CMakeFiles/ProductManager.dir/main.cpp.o"
   "CMakeFiles/ProductManager.dir/main.cpp.o.d"
   "ProductManager"

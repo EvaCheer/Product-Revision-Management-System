@@ -8,24 +8,25 @@
 
 int Product::lastId = 0;
 
-bool isInVector(const std::vector<int>& v, int n) {
-    for(size_t i = 0; i < v.size(); i++) {
-        if(v[i] == n) return true;
+bool isInVector(const std::vector<int> &v, int n)
+{
+    for (size_t i = 0; i < v.size(); i++)
+    {
+        if (v[i] == n)
+            return true;
     }
     return false;
 }
 
-Product::Product(std::string name) : 
-    name(name), id(generateId()), revision("A"), status(DRAFT), dependencies() {
-    };
-Product::Product(const Product &other) : 
-    name(other.name),  id(other.id),
-    revision(other.revision), dependencies(other.dependencies), status(other.status) {
-    };
+Product::Product(std::string name) : name(name), id(generateId()), revision("A"), status(Status::DRAFT), dependencies() {
+                                     };
+Product::Product(const Product &other) : name(other.name), id(other.id),
+                                         revision(other.revision), dependencies(other.dependencies), status(other.status) {
+                                         };
 
 Product &Product::operator=(const Product &p)
 {
-    //we keep the value of this->id
+    // we keep the value of this->id
     this->name = p.name;
     this->revision = p.revision;
     this->dependencies = p.dependencies;
@@ -78,14 +79,54 @@ int Product::generateId()
 void Product::addDependency(int id)
 {
     // can't have its' own id or duplicates
-    if(id == this->id || isInVector(dependencies, id)) return;
+    if (id == this->id || isInVector(dependencies, id))
+        return;
     dependencies.push_back(id);
 }
 
-
-void Product::printDependencies() const {
-    for(size_t i=0; i<dependencies.size(); i++) {
+void Product::printDependencies() const
+{
+    for (size_t i = 0; i < dependencies.size(); i++)
+    {
         std::cout << dependencies[i] << " ";
     }
-    std::cout<<std::endl;
+    std::cout << std::endl;
+}
+
+void Product::printStatus() const
+{
+    switch (status)
+    {
+    case Status::DRAFT:
+        std::cout << "Draft";
+        break;
+    case Status::RELEASED:
+        std::cout << "Released";
+        break;
+    case Status::OBSOLETE:
+        std::cout << "Obsolete";
+        break;
+    default:
+        std::cout << "Unknown";
+    }
+}
+
+bool Product::hasDependency(int id)
+{
+    for (size_t i = 0; i < dependencies.size(); i++)
+    {
+        if (dependencies[i] == id)
+            return true;
+    }
+    return false;
+}
+
+bool Product::hasDependency(const Product &p)
+{
+    for (size_t i = 0; i < dependencies.size(); i++)
+    {
+        if (dependencies[i] == p.getId())
+            return true;
+    }
+    return false;
 }

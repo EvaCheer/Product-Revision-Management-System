@@ -85,12 +85,12 @@ clean: CMakeFiles/ProductManager.dir/clean
 CMakeFiles/ProductManager.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles" --progress-num=1,2,3 "Built target ProductManager"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles" --progress-num=1,2,3,4 "Built target ProductManager"
 .PHONY : CMakeFiles/ProductManager.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/ProductManager.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles" 3
+	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles" 4
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/ProductManager.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start "/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles" 0
 .PHONY : CMakeFiles/ProductManager.dir/rule
@@ -102,7 +102,7 @@ ProductManager: CMakeFiles/ProductManager.dir/rule
 # codegen rule for target.
 CMakeFiles/ProductManager.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles" --progress-num=1,2,3 "Finished codegen for target ProductManager"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir="/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles" --progress-num=1,2,3,4 "Finished codegen for target ProductManager"
 .PHONY : CMakeFiles/ProductManager.dir/codegen
 
 # clean rule for target.

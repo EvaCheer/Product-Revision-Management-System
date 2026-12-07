@@ -1,9 +1,10 @@
+#pragma once
 #include <iostream>
 #include <string>
 #include <vector>
 #include <set>
 
-enum Status
+enum class Status
 {
     DRAFT,
     RELEASED,
@@ -13,7 +14,7 @@ enum Status
 class Product{
     int id; 
     std::string name;
-    std::string revision;
+    std::string revision; //A, B, C etc.
     std::vector<int> dependencies;
     Status status;
 
@@ -40,5 +41,8 @@ public:
 
     void addDependency(int id);
     void printDependencies() const;
+    void printStatus() const;
+    bool hasDependency(int id);
+    bool hasDependency(const Product& p);
 
 };

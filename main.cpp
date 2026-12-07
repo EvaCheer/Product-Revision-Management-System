@@ -1,5 +1,6 @@
 #include <iostream>
 #include "./Product.h"
+#include "./ProductManager.h"
 
 int main()
 {
@@ -12,5 +13,11 @@ int main()
     std::cout << "Dependencies of mouse: ";
     mouse.printDependencies();
     std::cout << std::endl;
+
+    ProductManager pm;
+    pm.createProduct("Laptop");
+    pm.createProduct("Mouse");
+    pm.printProducts();
+
     return 0;
 }
