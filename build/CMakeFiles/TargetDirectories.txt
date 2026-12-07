@@ -1,0 +1,3 @@
+/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles/ProductManager.dir
+/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles/edit_cache.dir
+/Users/vetrogon/Code/C++/Product Revision Management System/build/CMakeFiles/rebuild_cache.dir

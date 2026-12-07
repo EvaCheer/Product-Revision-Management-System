@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/Users/vetrogon/Code/C++/Product Revision Management System/build",
+  "command": "/usr/bin/clang++   -g -std=gnu++14 -arch arm64 -o CMakeFiles/ProductManager.dir/main.cpp.o -c \"/Users/vetrogon/Code/C++/Product Revision Management System/main.cpp\"",
+  "file": "/Users/vetrogon/Code/C++/Product Revision Management System/main.cpp",
+  "output": "CMakeFiles/ProductManager.dir/main.cpp.o"
+},
+{
+  "directory": "/Users/vetrogon/Code/C++/Product Revision Management System/build",
+  "command": "/usr/bin/clang++   -g -std=gnu++14 -arch arm64 -o CMakeFiles/ProductManager.dir/Product.cpp.o -c \"/Users/vetrogon/Code/C++/Product Revision Management System/Product.cpp\"",
+  "file": "/Users/vetrogon/Code/C++/Product Revision Management System/Product.cpp",
+  "output": "CMakeFiles/ProductManager.dir/Product.cpp.o"
+}
+]
