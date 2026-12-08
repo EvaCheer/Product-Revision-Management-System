@@ -42,7 +42,8 @@ public:
     void addDependency(int id);
     void printDependencies() const;
     void printStatus() const;
-    bool hasDependency(int id);
-    bool hasDependency(const Product& p);
+    bool hasDependency(int id) const;
+    bool hasDependency(const Product& p) const;
+    bool isModifiable() const;
 
 };

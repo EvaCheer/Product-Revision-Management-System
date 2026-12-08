@@ -18,11 +18,11 @@ bool isInVector(const std::vector<int> &v, int n)
     return false;
 }
 
-Product::Product(std::string name) : name(name), id(generateId()), revision("A"), status(Status::DRAFT), dependencies() {
-                                     };
+Product::Product(std::string name) : name(name), id(generateId()),
+                                     revision("A"), status(Status::DRAFT), dependencies() {};
 Product::Product(const Product &other) : name(other.name), id(other.id),
-                                         revision(other.revision), dependencies(other.dependencies), status(other.status) {
-                                         };
+                                         revision(other.revision), dependencies(other.dependencies),
+                                         status(other.status) {};
 
 Product &Product::operator=(const Product &p)
 {
@@ -111,7 +111,7 @@ void Product::printStatus() const
     }
 }
 
-bool Product::hasDependency(int id)
+bool Product::hasDependency(int id) const
 {
     for (size_t i = 0; i < dependencies.size(); i++)
     {
@@ -121,7 +121,7 @@ bool Product::hasDependency(int id)
     return false;
 }
 
-bool Product::hasDependency(const Product &p)
+bool Product::hasDependency(const Product &p) const
 {
     for (size_t i = 0; i < dependencies.size(); i++)
     {
@@ -129,4 +129,8 @@ bool Product::hasDependency(const Product &p)
             return true;
     }
     return false;
+}
+
+bool Product::isModifiable() const {
+    return getStatus() != Status::RELEASED;
 }
