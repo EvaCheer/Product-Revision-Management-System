@@ -802,4 +802,6 @@ CMakeFiles/ProductManager.dir/main.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/unistd.h \
   /Users/vetrogon/Code/C++/Product\ Revision\ Management\ System/./Product.h \
   /Users/vetrogon/Code/C++/Product\ Revision\ Management\ System/./ProductManager.h \
-  /Users/vetrogon/Code/C++/Product\ Revision\ Management\ System/././Product.h
+  /Users/vetrogon/Code/C++/Product\ Revision\ Management\ System/././Product.h \
+  /Users/vetrogon/Code/C++/Product\ Revision\ Management\ System/./ConsoleMenu.h \
+  /Users/vetrogon/Code/C++/Product\ Revision\ Management\ System/././ProductManager.h

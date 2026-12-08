@@ -8,4 +8,5 @@ add_executable(ProductManager
     main.cpp
     Product.cpp
     ProductManager.cpp
+    ConsoleMenu.cpp
 )

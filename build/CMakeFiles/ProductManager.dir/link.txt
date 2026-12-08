@@ -1,1 +1,1 @@
-/usr/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/ProductManager.dir/main.cpp.o CMakeFiles/ProductManager.dir/Product.cpp.o CMakeFiles/ProductManager.dir/ProductManager.cpp.o -o ProductManager
+/usr/bin/clang++ -g -arch arm64 -Wl,-search_paths_first -Wl,-headerpad_max_install_names CMakeFiles/ProductManager.dir/main.cpp.o CMakeFiles/ProductManager.dir/Product.cpp.o CMakeFiles/ProductManager.dir/ProductManager.cpp.o CMakeFiles/ProductManager.dir/ConsoleMenu.cpp.o -o ProductManager

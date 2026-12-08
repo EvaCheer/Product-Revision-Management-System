@@ -137,6 +137,30 @@ test_prep/all: cmake_check_build_system
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 test_prep/all
 .PHONY : test_prep/all
 
+ConsoleMenu.o: ConsoleMenu.cpp.o
+.PHONY : ConsoleMenu.o
+
+# target to build an object file
+ConsoleMenu.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/ConsoleMenu.cpp.o
+.PHONY : ConsoleMenu.cpp.o
+
+ConsoleMenu.i: ConsoleMenu.cpp.i
+.PHONY : ConsoleMenu.i
+
+# target to preprocess a source file
+ConsoleMenu.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/ConsoleMenu.cpp.i
+.PHONY : ConsoleMenu.cpp.i
+
+ConsoleMenu.s: ConsoleMenu.cpp.s
+.PHONY : ConsoleMenu.s
+
+# target to generate assembly for a file
+ConsoleMenu.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ProductManager.dir/build.make CMakeFiles/ProductManager.dir/ConsoleMenu.cpp.s
+.PHONY : ConsoleMenu.cpp.s
+
 Product.o: Product.cpp.o
 .PHONY : Product.o
 
@@ -218,6 +242,9 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... ProductManager"
+	@echo "... ConsoleMenu.o"
+	@echo "... ConsoleMenu.i"
+	@echo "... ConsoleMenu.s"
 	@echo "... Product.o"
 	@echo "... Product.i"
 	@echo "... Product.s"
