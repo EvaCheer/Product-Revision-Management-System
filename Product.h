@@ -2,7 +2,6 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <set>
 
 enum class Status
 {
@@ -11,39 +10,41 @@ enum class Status
     OBSOLETE
 };
 
-class Product{
-    int id; 
+class Product
+{
+    int id;
     std::string name;
-    std::string revision; //A, B, C etc.
+    std::string revision; // A, B, C etc.
     std::vector<int> dependencies;
     Status status;
 
-    //static std::set<int> ids;
     static int lastId;
 
     int generateId();
-    
+
 public:
     Product(std::string name);
-    Product(const Product& other);
 
-    Product& operator=(const Product& p);
+    Product(const Product &) = default;
+    Product &operator=(const Product &) = default;
+    Product(Product &&) noexcept = default;
+    Product &operator=(Product &&) noexcept = default;
+    ~Product() = default;
 
     int getId() const;
-    std::string getRevision() const;
-    std::string getName() const;
-    std::vector<int> getDependencies() const;
+    const std::string &getName() const;
+    const std::string &getRevision() const;
+    const std::vector<int> &getDependencies() const;
     Status getStatus() const;
 
-    void setRevision(const std::string& revision);
-    void setDependencies(const std::vector<int>& dependencies);
+    void setRevision(const std::string &revision);
+    bool addDependency(int id);
     void setStatus(const Status st);
 
-    void addDependency(int id);
-    void printDependencies() const;
-    void printStatus() const;
     bool hasDependency(int id) const;
-    bool hasDependency(const Product& p) const;
+    bool hasDependency(const Product &p) const;
     bool isModifiable() const;
 
+    void printDependencies() const;
+    void printStatus() const;
 };

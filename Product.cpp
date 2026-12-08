@@ -1,14 +1,8 @@
 #include "Product.h"
 
-// int id;
-// std::string name;
-// std::string revision;
-// std::vector<int> dependencies;
-// status state
-
 int Product::lastId = 0;
 
-bool isInVector(const std::vector<int> &v, int n)
+static bool isInVector(const std::vector<int> &v, int n)
 {
     for (size_t i = 0; i < v.size(); i++)
     {
@@ -18,36 +12,22 @@ bool isInVector(const std::vector<int> &v, int n)
     return false;
 }
 
-Product::Product(std::string name) : name(name), id(generateId()),
-                                     revision("A"), status(Status::DRAFT), dependencies() {};
-Product::Product(const Product &other) : name(other.name), id(other.id),
-                                         revision(other.revision), dependencies(other.dependencies),
-                                         status(other.status) {};
-
-Product &Product::operator=(const Product &p)
-{
-    // we keep the value of this->id
-    this->name = p.name;
-    this->revision = p.revision;
-    this->dependencies = p.dependencies;
-    this->status = p.status;
-
-    return *this;
-}
+Product::Product(std::string name) : id(generateId()), name(name), 
+                                     revision("A"), dependencies(), status(Status::DRAFT) {}
 
 int Product::getId() const
 {
     return id;
 }
-std::string Product::getRevision() const
+const std::string& Product::getRevision() const
 {
     return revision;
 }
-std::string Product::getName() const
+const std::string& Product::getName() const
 {
     return name;
 }
-std::vector<int> Product::getDependencies() const
+const std::vector<int>& Product::getDependencies() const
 {
     return dependencies;
 }
@@ -65,23 +45,19 @@ void Product::setRevision(const std::string &revision)
 {
     this->revision = revision;
 }
-void Product::setDependencies(const std::vector<int> &dependencies)
-{
-    this->dependencies = dependencies;
-}
 
 int Product::generateId()
 {
-    // increment counter, return the value
     return ++lastId;
 }
 
-void Product::addDependency(int id)
+bool Product::addDependency(int id)
 {
     // can't have its' own id or duplicates
     if (id == this->id || isInVector(dependencies, id))
-        return;
+        return false;
     dependencies.push_back(id);
+    return true;
 }
 
 void Product::printDependencies() const
@@ -123,12 +99,7 @@ bool Product::hasDependency(int id) const
 
 bool Product::hasDependency(const Product &p) const
 {
-    for (size_t i = 0; i < dependencies.size(); i++)
-    {
-        if (dependencies[i] == p.getId())
-            return true;
-    }
-    return false;
+    return hasDependency(p.id);
 }
 
 bool Product::isModifiable() const {

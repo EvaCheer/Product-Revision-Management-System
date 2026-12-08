@@ -5,19 +5,6 @@ void ProductManager::addProduct(const Product &pr)
     products.push_back(pr);
 }
 
-ProductManager::ProductManager() : products() {}
-
-// Product class has a copy constructor and a vector can be copied
-// but can se just copy a whole vector of Product
-ProductManager::ProductManager(const std::vector<Product> &products) : products(products) {}
-
-ProductManager &ProductManager::operator=(const ProductManager &other)
-{
-    this->products = other.products;
-    return *this;
-}
-ProductManager::ProductManager(const ProductManager &other) : products(other.products) {}
-
 void ProductManager::createProduct(const std::string &name)
 {
     addProduct(Product(name));
@@ -30,11 +17,10 @@ const Product *ProductManager::getProductById(int id) const
         if (products[i].getId() == id)
             return &products[i];
     }
-    // what should we return if there is no match? throw an error?
     return nullptr;
 }
 
-const std::vector<Product> ProductManager::getProductsByStatus(const Status &status) const
+std::vector<Product> ProductManager::getProductsByStatus(const Status &status) const
 {
     std::vector<Product> result;
     for (size_t i = 0; i < products.size(); i++)
@@ -45,7 +31,7 @@ const std::vector<Product> ProductManager::getProductsByStatus(const Status &sta
     return result;
 }
 
-const std::vector<int> ProductManager::getDependents(int targetId) const
+std::vector<int> ProductManager::getDependents(int targetId) const
 {
     std::vector<int> result;
     for (size_t i = 0; i < products.size(); i++)
@@ -74,8 +60,10 @@ void ProductManager::printProducts() const
     }
 }
 
-void ProductManager::updateRevision(int id, const std::string &newRevision)
+bool ProductManager::updateRevision(int id, const std::string &newRevision)
 {
+    if (newRevision.empty())
+        return false;
     for (size_t i = 0; i < products.size(); i++)
     {
         if (products[i].getId() == id)
@@ -83,49 +71,58 @@ void ProductManager::updateRevision(int id, const std::string &newRevision)
             if (!products[i].isModifiable())
             {
                 std::cout << "Can't update revision to a released product." << std::endl;
-                return;
+                return false;
             }
             products[i].setRevision(newRevision);
-            return;
+            return true;
         }
     }
+    return false;
 }
 
-void ProductManager::changeStatus(int id, const Status &newStatus)
+bool ProductManager::changeStatus(int id, const Status &newStatus)
 {
     for (size_t i = 0; i < products.size(); i++)
     {
         if (products[i].getId() == id)
         {
             products[i].setStatus(newStatus);
-            return;
+            return true;
         }
     }
+    return false;
 }
 
 bool ProductManager::isInProducts(int id) const
 {
     for (size_t i = 0; i < products.size(); i++)
     {
-        if(products[i].getId() == id) return true;
+        if (products[i].getId() == id)
+            return true;
     }
     return false;
 }
 
-void ProductManager::addDependancy(int productId, int dependancyId)
+bool ProductManager::addDependency(int productId, int dependencyId)
 {
     // both ids must exist!
-    if (!isInProducts(productId) || !isInProducts(dependancyId)) {
-        std::cout<<"Id not found.\n";
-        return;
+    if (!isInProducts(productId) || !isInProducts(dependencyId))
+    {
+        std::cout << "Id not found.\n";
+        return false;
     }
 
     for (size_t i = 0; i < products.size(); i++)
     {
         if (products[i].getId() == productId)
         {
-            products[i].addDependency(dependancyId);
-            return;
+            if (!products[i].isModifiable())
+            {
+                std::cout << "Can't add dependency to a released product." << std::endl;
+                return false;
+            }
+            return products[i].addDependency(dependencyId);
         }
     }
+    return false;
 }
