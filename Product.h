@@ -47,4 +47,5 @@ public:
 
     void printDependencies() const;
     void printStatus() const;
+    void print() const;
 };

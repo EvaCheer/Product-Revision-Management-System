@@ -12,22 +12,22 @@ static bool isInVector(const std::vector<int> &v, int n)
     return false;
 }
 
-Product::Product(std::string name) : id(generateId()), name(name), 
+Product::Product(std::string name) : id(generateId()), name(name),
                                      revision("A"), dependencies(), status(Status::DRAFT) {}
 
 int Product::getId() const
 {
     return id;
 }
-const std::string& Product::getRevision() const
+const std::string &Product::getRevision() const
 {
     return revision;
 }
-const std::string& Product::getName() const
+const std::string &Product::getName() const
 {
     return name;
 }
-const std::vector<int>& Product::getDependencies() const
+const std::vector<int> &Product::getDependencies() const
 {
     return dependencies;
 }
@@ -102,6 +102,20 @@ bool Product::hasDependency(const Product &p) const
     return hasDependency(p.id);
 }
 
-bool Product::isModifiable() const {
+bool Product::isModifiable() const
+{
     return getStatus() != Status::RELEASED;
+}
+
+void Product::print() const {
+
+        std::cout << "Name: " << getName() << std::endl;
+        std::cout << "Id: " << getId() << std::endl;
+        std::cout << "Dependencies: ";
+        printDependencies();
+        std::cout << "Status: ";
+        printStatus();
+        std::cout << std::endl;
+        std::cout << "Revision: " << getRevision() << std::endl;
+        std::cout << std::endl;
 }

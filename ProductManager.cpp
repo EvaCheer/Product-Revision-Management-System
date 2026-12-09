@@ -48,15 +48,7 @@ void ProductManager::printProducts() const
 {
     for (size_t i = 0; i < products.size(); i++)
     {
-        std::cout << "Name: " << products[i].getName() << std::endl;
-        std::cout << "Id: " << products[i].getId() << std::endl;
-        std::cout << "Dependencies: ";
-        products[i].printDependencies();
-        std::cout << "Status: ";
-        products[i].printStatus();
-        std::cout << std::endl;
-        std::cout << "Revision: " << products[i].getRevision() << std::endl;
-        std::cout << std::endl;
+        products[i].print();
     }
 }
 

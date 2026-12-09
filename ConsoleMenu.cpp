@@ -25,7 +25,8 @@ void ConsoleMenu::handleCreateProduct()
     std::cout << "Product created!\n";
 }
 
-void ConsoleMenu::handleListAll() const {
+void ConsoleMenu::handleListAll() const
+{
     pm.printProducts();
 }
 
@@ -44,12 +45,94 @@ void ConsoleMenu::handleUpdateRevision()
         std::cout << "Could not update revision.\n";
 }
 
-void ConsoleMenu::handleChangeStatus() {}
-void ConsoleMenu::handleAddDependency() {}
+void ConsoleMenu::handleChangeStatus()
+{ // DRAFT, RELEASED, OBSOLETE
+    int id = getInput("Choose id: ");
+    // if the status of the product with this id is RELEASED, show only "Change to obsolete. y/n"
+    // else show 1.Released 2.Obsolete
+    if (pm.getProductById(id)->getStatus() == Status::RELEASED)
+    {
+        std::string ans = readLine("Change to obsolete. y/n\n");
+        if (ans != "y" || ans != "n")
+        {
+            std::cout << "Input: " << ans;
+            std::cout << "Incorrect input.\n";
+        }
+        else if (ans == "y")
+        {
+            pm.changeStatus(id, Status::OBSOLETE);
+            std::cout << "Status changed to obsolete.\n";
+        }
+        return;
+    }
+    if (pm.getProductById(id)->getStatus() == Status::DRAFT)
+    {
+        std::cout << "Change status to: \n"
+                  << "1. Released;\n"
+                  << "2. Obsolete.\n";
+        int choice = getInput("");
+        if (choice != 1 && choice != 2)
+        {
+            std::cout << "Incorrect input.\n";
+        }
+        else if (choice == 1)
+        {
+            pm.changeStatus(id, Status::RELEASED);
+            std::cout << "Status changed to released.\n";
+        }
+        else if (choice == 2)
+        {
+            pm.changeStatus(id, Status::OBSOLETE);
+            std::cout << "Status changed to obsolete.\n";
+        }
+        return;
+    }
+    std::cout << "Can't change status to an obsolete product.\n";
+}
+void ConsoleMenu::handleAddDependency()
+{
+    int id = getInput("Choose id: ");
+    int dep = getInput("New dependency: ");
+
+    if (pm.addDependency(id, dep))
+    {
+        std::cout << "Dependency added." << std::endl;
+    }
+}
 void ConsoleMenu::handleShowDependents() const
 {
+    int id = getInput("Choose id: ");
+    std::vector<int> dep = pm.getDependents(id);
+
+    for (size_t i = 0; i < dep.size(); i++)
+    {
+        std::cout << dep[i] << " ";
+    }
+    std::cout << std::endl;
 }
-void ConsoleMenu::handleListByStatus() const {}
+void ConsoleMenu::handleListByStatus() const
+{
+    int choice = getInput("1.Draft\n2.Released\n3.Obsolete");
+    std::vector<Product> res;
+    switch(choice) {
+        case 1:
+            res = pm.getProductsByStatus(Status::DRAFT);
+        break;
+        case 2:
+            res = pm.getProductsByStatus(Status::RELEASED);
+        break;
+        case 3:
+            res = pm.getProductsByStatus(Status::OBSOLETE);
+        break;
+        default:
+            std::cout<<"Incorrect input."<<std::endl;
+            return;
+    }
+    for(size_t i =0; i< res.size(); i++) {
+        res[i].print();
+    }
+    std::cout<<std::endl;
+}
 
 std::string ConsoleMenu::readLine(const std::string &prompt)
 {
@@ -62,11 +145,22 @@ std::string ConsoleMenu::readLine(const std::string &prompt)
 
 int ConsoleMenu::getInput(const std::string &prompt) const
 {
-    std::cout << prompt << std::endl;
     int choice;
-    std::cin >> choice;
+    while (true)
+    {
+        std::cout << prompt << std::endl;
+        if (std::cin >> choice)
+        {
 
-    return choice;
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            return choice;
+        }
+        if (std::cin.eof())
+            return 0;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Please, enter a number.\n";
+    }
 }
 
 void ConsoleMenu::start()
@@ -95,7 +189,7 @@ void ConsoleMenu::start()
             handleAddDependency();
             break;
         case 6:
-        handleShowDependents();
+            handleShowDependents();
             break;
         case 7:
             handleListByStatus();
